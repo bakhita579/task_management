@@ -37,7 +37,7 @@ def mark_task_as_complete(index, tasks=tasks):
 
 def view_pending_tasks(tasks=tasks):
     pending = [t for t in tasks if not t["completed"]]
-    if not pending:
+    if len(pending) == 0:
         print("No pending tasks.")
     for number, task in enumerate(tasks, start=1):
         if not task["completed"]:
