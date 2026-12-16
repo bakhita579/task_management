@@ -7,7 +7,17 @@ from task_manager.validation import (
 # The shelf where all our tasks live
 tasks = []
 
+
 def add_task(title, description, due_date):
+    if len(title.strip()) == 0 or len(description.strip()) == 0 or len(due_date.strip()) != 10:
+        try:
+            validate_task_title(title)
+            validate_task_description(description)
+            validate_due_date(due_date)
+        except ValueError as error:
+            print(f"Error: {error}")
+            return
+
     try:
         validate_task_title(title)
         validate_task_description(description)

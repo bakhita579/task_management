@@ -20,7 +20,8 @@ def main():
             title = input("Title: ")
             description = input("Description: ")
             due_date = input("Due date (YYYY-MM-DD): ")
-            add_task(title, description, due_date)
+            if len(title) >= 0:
+                add_task(title, description, due_date)
         elif choice == "2":
             view_pending_tasks()
             try:
